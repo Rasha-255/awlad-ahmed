@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أولاد أحمد للإلكترونيات</title>
+<meta name="claude:search" content="صفحة متجر إلكترونيات بالعربية تعرض المنتجات حسب القسم مع بحث وزر طلب عبر واتساب. تصميم داكن أزرق مع لمسة برتقالية، يشبه كتالوج متجر إلكتروني بسيط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#0f1c2e;--muted:#5b6b80;--line:#d9e1ec;--brand:#0b3d91;--hot:#ff7a1a;--hero:#0b2447;--hero-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#142036;--ink:#eaf0fa;--muted:#9fb0c7;--line:#26354f;--brand:#6ea0ff;--hero:#0a1730;--hero-ink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#142036;--ink:#eaf0fa;--muted:#9fb0c7;--line:#26354f;--brand:#6ea0ff;--hero:#0a1730;--hero-ink:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:var(--hero);color:var(--hero-ink);padding:36px 20px 28px;text-align:center}
+header h1{margin:0 0 6px;font-size:2rem;font-weight:800}
+header p{margin:0 auto 18px;max-width:34ch;opacity:.85}
+.wa{display:inline-block;background:var(--hot);color:#fff;text-decoration:none;font-weight:800;padding:10px 22px;border-radius:999px}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.cats button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.cats button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ico{font-size:2.6rem;line-height:1}
+.card h3{margin:0;font-size:1.05rem}
+.card small{color:var(--muted)}
+.spec{font-size:.88rem;color:var(--muted);white-space:pre-line}
+.price{font-weight:800;color:var(--brand);font-size:1.15rem}
+.stock{font-size:.85rem;color:var(--muted)}
+.card a{margin-top:auto;text-align:center;text-decoration:none;background:var(--brand);color:#fff;padding:8px;border-radius:8px;font-weight:600}
+.out a{background:var(--line);color:var(--muted);pointer-events:none}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>أولاد أحمد</h1>
+<p>لابتوبات، تلفونات بمواصفاتها، شواحن وقطع غيار. اختار المنتج واطلبه مباشرة عبر واتساب.</p>
+<a class="wa" id="waTop" href="https://wa.me/249913725528?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+</header>
+<main>
+<div class="tools">
+<input id="q" type="search" placeholder="ابحث عن منتج، مثل: لابتوب" aria-label="بحث">
+<div class="cats" id="cats"></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى.</div>
+</main>
+<footer>أولاد أحمد &nbsp;|&nbsp; للطلب والاستفسار واتساب: 0913725528</footer>
+<script>
+// عدّلي هذه البيانات: رقم واتساب (بصيغة دولية بدون +) وقائمة المنتجات
+var PHONE="249913725528";
+var PRODUCTS=[
+{n:"HP 15 لابتوب",c:"لابتوبات",p:"من 5,500,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i5 جيل 12\nالرام: 8GB\nالتخزين: 512GB SSD\nالشاشة: 15.6 بوصة Full HD\nويندوز 11"},
+{n:"Dell Inspiron 15",c:"لابتوبات",p:"من 7,500,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i7 جيل 12\nالرام: 16GB\nالتخزين: 512GB SSD\nالشاشة: 15.6 بوصة Full HD\nويندوز 11"},
+{n:"Lenovo IdeaPad Slim 3",c:"لابتوبات",p:"من 5,500,000 ج.س",i:"💻",s:true,d:"معالج: AMD Ryzen 5\nالرام: 8GB\nالتخزين: 512GB SSD\nالشاشة: 15.6 بوصة Full HD\nويندوز 11"},
+{n:"Asus Vivobook 15",c:"لابتوبات",p:"من 8,000,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i5 جيل 13\nالرام: 16GB\nالتخزين: 512GB SSD\nالشاشة: 15.6 بوصة OLED\nويندوز 11"},
+{n:"Acer Aspire 5",c:"لابتوبات",p:"من 9,000,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i7 جيل 13\nالرام: 16GB\nالتخزين: 1TB SSD\nالشاشة: 15.6 بوصة Full HD\nويندوز 11"},
+{n:"Microsoft Surface Laptop 5",c:"لابتوبات",p:"من 16,000,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i7 جيل 12\nالرام: 16GB\nالتخزين: 512GB SSD\nالشاشة: 13.5 بوصة لمس\nويندوز 11"},
+{n:"MSI Thin GF63 للألعاب",c:"لابتوبات",p:"من 20,000,000 ج.س",i:"💻",s:true,d:"معالج: Intel Core i5 H-series\nالرام: 16GB\nالتخزين: 512GB SSD\nكرت الشاشة: RTX 3050\nالشاشة: 15.6 بوصة 144Hz"},
+{n:"MacBook Air M2",c:"لابتوبات",p:"من 25,000,000 ج.س",i:"💻",s:true,d:"معالج: Apple M2\nالرام: 8GB\nالتخزين: 256GB SSD\nالشاشة: 13.6 بوصة Retina\nالبطارية: حتى 18 ساعة"},
+{n:"MacBook Pro M3 Pro",c:"لابتوبات",p:"حتى 40,000,000 ج.س",i:"💻",s:true,d:"معالج: Apple M3 Pro\nالرام: 18GB\nالتخزين: 512GB SSD\nالشاشة: 14.2 بوصة Liquid Retina XDR\nالبطارية: حتى 17 ساعة"},
+{n:"iPhone 15",c:"تلفونات",p:"من 9,000,000 ج.س",i:"📱",s:true,d:"الذاكرة: 128GB\nالشاشة: 6.1 بوصة OLED\nالمعالج: A16 Bionic\nالكاميرا: 48MP\niOS"},
+{n:"iPhone 15 Pro Max",c:"تلفونات",p:"من 15,000,000 ج.س",i:"📱",s:true,d:"الذاكرة: 256GB\nالشاشة: 6.7 بوصة OLED 120Hz\nالمعالج: A17 Pro\nالكاميرا: 48MP + زوم 5x\nهيكل تيتانيوم"},
+{n:"Samsung Galaxy S24 Ultra",c:"تلفونات",p:"من 14,000,000 ج.س",i:"📱",s:true,d:"الرام: 12GB / التخزين: 256GB\nالشاشة: 6.8 بوصة AMOLED 120Hz\nالمعالج: Snapdragon 8 Gen 3\nالكاميرا: 200MP\nالبطارية: 5000mAh + قلم S Pen"},
+{n:"Samsung Galaxy A55",c:"تلفونات",p:"من 4,500,000 ج.س",i:"📱",s:true,d:"الرام: 8GB / التخزين: 256GB\nالشاشة: 6.6 بوصة AMOLED 120Hz\nالكاميرا: 50MP\nالبطارية: 5000mAh"},
+{n:"Samsung Galaxy A15",c:"تلفونات",p:"من 1,800,000 ج.س",i:"📱",s:true,d:"الرام: 4GB / التخزين: 128GB\nالشاشة: 6.5 بوصة AMOLED\nالكاميرا: 50MP\nالبطارية: 5000mAh"},
+{n:"Xiaomi Redmi Note 13",c:"تلفونات",p:"من 2,800,000 ج.س",i:"📱",s:true,d:"الرام: 8GB / التخزين: 256GB\nالشاشة: 6.67 بوصة AMOLED 120Hz\nالكاميرا: 108MP\nالبطارية: 5000mAh"},
+{n:"Google Pixel 8",c:"تلفونات",p:"من 8,000,000 ج.س",i:"📱",s:true,d:"الرام: 8GB / التخزين: 128GB\nالشاشة: 6.2 بوصة OLED 120Hz\nالمعالج: Google Tensor G3\nالكاميرا: 50MP"},
+{n:"Tecno Spark 20",c:"تلفونات",p:"من 1,500,000 ج.س",i:"📱",s:true,d:"الرام: 8GB / التخزين: 256GB\nالشاشة: 6.56 بوصة 90Hz\nالكاميرا: 50MP\nالبطارية: 5000mAh"},
+{n:"Infinix Hot 40",c:"تلفونات",p:"من 1,600,000 ج.س",i:"📱",s:true,d:"الرام: 8GB / التخزين: 256GB\nالشاشة: 6.78 بوصة 120Hz\nالكاميرا: 50MP\nالبطارية: 5000mAh"},
+{n:"شاحن عادي (أندرويد)",c:"شواحن",p:"200 ج.س",i:"🔌",s:true},
+{n:"شاحن آيفون",c:"شواحن",p:"500 ج.س",i:"🔌",s:true},
+{n:"شاحن سريع Type-C",c:"شواحن",p:"800 ج.س",i:"⚡",s:true},
+{n:"شاحن سيارة",c:"شواحن",p:"400 ج.س",i:"🚗",s:true},
+{n:"شاحن لابتوب (كل الأنواع)",c:"شواحن",p:"السعر حسب نوع اللابتوب",i:"🔌",s:true},
+{n:"باوربانك",c:"شواحن",p:"1,500 ج.س",i:"🔋",s:true},
+{n:"سلك شحن",c:"شواحن",p:"200 ج.س",i:"🔗",s:true},
+{n:"شاشة تلفون",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"📱",s:true},
+{n:"بطارية تلفون",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"🔋",s:true},
+{n:"بورت شحن",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"🔧",s:true},
+{n:"كاميرا تلفون",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"📷",s:true},
+{n:"سماعة وسبيكر",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"🔊",s:true},
+{n:"غطاء خلفي",c:"قطع غيار",p:"السعر حسب نوع التلفون",i:"🛠️",s:true},
+{n:"قطع غيار لابتوب (شاشة، بطارية، كيبورد)",c:"قطع غيار",p:"السعر حسب نوع اللابتوب",i:"⌨️",s:true}
+];
+var cat="الكل",grid=document.getElementById("grid"),q=document.getElementById("q"),cats=document.getElementById("cats"),empty=document.getElementById("empty");
+function wa(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
+document.getElementById("waTop").href=wa("السلام عليكم، عندي استفسار عن منتجات المتجر");
+var names=["الكل"];PRODUCTS.forEach(function(x){if(names.indexOf(x.c)<0)names.push(x.c)});
+function drawCats(){cats.innerHTML="";names.forEach(function(n){var b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n===cat);b.onclick=function(){cat=n;drawCats();draw()};cats.appendChild(b)})}
+function draw(){var t=q.value.trim();grid.innerHTML="";var k=0;
+PRODUCTS.forEach(function(x){if((cat==="الكل"||x.c===cat)&&x.n.indexOf(t)>-1){k++;
+var d=document.createElement("div");d.className="card"+(x.s?"":" out");
+d.innerHTML='<div class="ico">'+x.i+'</div><h3></h3><small></small><div class="spec"></div><div class="price">'+x.p+'</div><a></a>';
+d.querySelector("h3").textContent=x.n;d.querySelector("small").textContent=x.c;d.querySelector(".spec").textContent=x.d||"";
+var a=d.querySelector("a");a.textContent=x.s?"اطلب عبر واتساب":"نفد المخزون";a.href=wa("السلام عليكم، أريد طلب: "+x.n);a.target="_blank";a.rel="noopener";
+grid.appendChild(d)}});empty.hidden=k>0}
+q.oninput=draw;drawCats();draw();
+</script>
+</body>
+</html>
